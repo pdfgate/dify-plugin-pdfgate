@@ -1,0 +1,105 @@
+identity:
+  name: create_envelope
+  author: pdfgate
+  label:
+    en_US: Create envelope
+description:
+  human:
+    en_US: Sends a stored PDF to one or more people for electronic signature.
+  llm: Creates a signing envelope for one stored PDFGate document and, unless send is false, emails each recipient a secure signing link. The document must contain form fields, including a signature field, made with generate_pdf (enable_form_fields) or add_form_fields. For one signer give signer_email and signer_name. For several signers give recipients instead, each with the role used by their fields. Returns the envelope with its ID, status and recipients. This sends real emails.
+parameters:
+  - name: document_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of the stored PDF to sign.
+    llm_description: ID of the stored PDFGate document to sign, from a tool whose output was set to document.
+  - name: requester_name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Requester name
+    human_description:
+      en_US: Person or company that asks for the signature.
+    llm_description: Name of the person or company that asks for the signature. It is shown to the recipients.
+  - name: document_name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Document name
+    human_description:
+      en_US: Name of the document shown to the recipients.
+    llm_description: Name of the document shown to the recipients, for example Service Agreement.
+  - name: signer_email
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Signer email
+    human_description:
+      en_US: Email of the person who signs. For one signer.
+    llm_description: Email address of the signer. Use with signer_name when there is one signer.
+  - name: signer_name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Signer name
+    human_description:
+      en_US: Name of the person who signs. For one signer.
+    llm_description: Full name of the signer. Use with signer_email when there is one signer.
+  - name: signer_role
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Signer role
+    human_description:
+      en_US: Role of the signer, when the fields of the document use roles.
+    llm_description: Role of the single signer. Needed only when the signer should get just the fields of one role.
+  - name: recipients
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Recipients
+    human_description:
+      en_US: A JSON array of recipients. For several signers.
+    llm_description: 'JSON array of recipients, used instead of the signer parameters when several people sign. Each item has email and name, or the recipientId of a stored recipient. Optional keys: role (must match the role of fields in the document and is required with more than one recipient), signingOrder (from 1, lower numbers sign first, give it for every recipient or for none), reminderIntervalDays, reminderAttempts, sendSignedCopy, autoSign. Example: [{"email":"ana@example.com","name":"Ana Ruiz","role":"client","signingOrder":1},{"email":"sam@example.com","name":"Sam Lee","role":"manager","signingOrder":2}]'
+  - name: expires_in_days
+    type: number
+    required: false
+    form: llm
+    min: 1
+    max: 90
+    label:
+      en_US: Expires in days
+    human_description:
+      en_US: Days until the envelope expires, from 1 to 90.
+    llm_description: Days until the envelope and its signing links expire, from 1 to 90. Defaults to the account setting.
+  - name: send
+    type: boolean
+    required: false
+    form: form
+    default: true
+    label:
+      en_US: Send now
+    human_description:
+      en_US: Email the recipients right away. Turn off to send later.
+output_schema:
+  type: object
+  properties:
+    envelope_id:
+      type: string
+      description: ID of the envelope.
+    envelope_status:
+      type: string
+      description: Status of the envelope, for example created, in_progress, completed or voided.
+extra:
+  python:
+    source: tools/create_envelope.py

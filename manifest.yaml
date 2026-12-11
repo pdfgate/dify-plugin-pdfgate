@@ -1,0 +1,37 @@
+version: 1.0.0
+type: plugin
+author: pdfgate
+name: pdfgate
+label:
+  en_US: PDFGate
+description:
+  en_US: Generate PDFs from HTML or web pages, compress, watermark and protect them, work with PDF form fields, and send documents for electronic signature.
+icon: icon.svg
+created_at: "2026-12-09T00:00:00Z"
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/pdfgate.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+tags:
+  - business
+privacy: PRIVACY.md
+repo: https://github.com/pdfgate/dify-plugin-pdfgate
+contact: support@pdfgate.com
+network:
+  domains:
+    - api.pdfgate.com
+    - api-sandbox.pdfgate.com

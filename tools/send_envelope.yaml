@@ -1,0 +1,31 @@
+identity:
+  name: send_envelope
+  author: pdfgate
+  label:
+    en_US: Send envelope
+description:
+  human:
+    en_US: Emails the signing links of an envelope that was created without sending.
+  llm: Sends an envelope that is in created status, emailing each recipient a secure signing link. Needed only when create_envelope ran with send turned off. This sends real emails.
+parameters:
+  - name: envelope_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Envelope ID
+    human_description:
+      en_US: ID of the envelope.
+    llm_description: ID of the PDFGate envelope, as returned by create_envelope.
+output_schema:
+  type: object
+  properties:
+    envelope_id:
+      type: string
+      description: ID of the envelope.
+    envelope_status:
+      type: string
+      description: Status of the envelope, for example created, in_progress, completed or voided.
+extra:
+  python:
+    source: tools/send_envelope.py

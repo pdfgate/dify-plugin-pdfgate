@@ -1,0 +1,40 @@
+identity:
+  name: void_envelope
+  author: pdfgate
+  label:
+    en_US: Void envelope
+description:
+  human:
+    en_US: Cancels an envelope so it can no longer be signed.
+  llm: Voids an envelope that is created or in progress. Recipients who have not signed are told by email and their signing links stop working. Documents that everyone already signed are kept. This cannot be undone.
+parameters:
+  - name: envelope_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Envelope ID
+    human_description:
+      en_US: ID of the envelope.
+    llm_description: ID of the PDFGate envelope, as returned by create_envelope.
+  - name: reason
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Reason
+    human_description:
+      en_US: Why the envelope is cancelled. The recipients see it.
+    llm_description: Reason for voiding, at most 500 characters. It is shown to the recipients in the cancellation email.
+output_schema:
+  type: object
+  properties:
+    envelope_id:
+      type: string
+      description: ID of the envelope.
+    envelope_status:
+      type: string
+      description: Status of the envelope, for example created, in_progress, completed or voided.
+extra:
+  python:
+    source: tools/void_envelope.py

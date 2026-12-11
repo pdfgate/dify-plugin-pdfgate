@@ -1,0 +1,31 @@
+identity:
+  name: get_envelope
+  author: pdfgate
+  label:
+    en_US: Get envelope
+description:
+  human:
+    en_US: Returns the status of an envelope and of each recipient.
+  llm: Returns one envelope with its status (created, in_progress, completed, expired or voided), its documents with the signed document ID once signing is complete, and each recipient with their status, signing time and field values.
+parameters:
+  - name: envelope_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Envelope ID
+    human_description:
+      en_US: ID of the envelope.
+    llm_description: ID of the PDFGate envelope, as returned by create_envelope.
+output_schema:
+  type: object
+  properties:
+    envelope_id:
+      type: string
+      description: ID of the envelope.
+    envelope_status:
+      type: string
+      description: Status of the envelope, for example created, in_progress, completed or voided.
+extra:
+  python:
+    source: tools/get_envelope.py

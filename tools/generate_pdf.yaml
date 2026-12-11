@@ -1,0 +1,185 @@
+identity:
+  name: generate_pdf
+  author: pdfgate
+  label:
+    en_US: Generate PDF
+description:
+  human:
+    en_US: Creates a PDF from HTML or from a web page address.
+  llm: 'Renders HTML or a public web page URL as a PDF in a Chrome browser. Provide exactly one of html or url. Returns the PDF as a file, or a stored PDFGate document ID when output is document. To prepare a document for signing, put a signature field in the HTML such as <pdfgate-signature-field name="client_signature" pdfgate-role="client" style="width: 220px; height: 70px"></pdfgate-signature-field>, set enable_form_fields to true and output to document, then pass the document ID to create_envelope.'
+parameters:
+  - name: html
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: HTML
+    human_description:
+      en_US: The HTML to convert. Give HTML or a URL.
+    llm_description: A complete HTML document to render as a PDF. Inline CSS and web fonts are supported. Provide either html or url, never both.
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: URL
+    human_description:
+      en_US: Address of the web page to convert. Give HTML or a URL.
+    llm_description: Public http or https address of the web page to render as a PDF. Provide either html or url, never both.
+  - name: page_size
+    type: select
+    required: false
+    form: llm
+    default: a4
+    label:
+      en_US: Page size
+    human_description:
+      en_US: Paper size of the PDF.
+    llm_description: Paper size of the PDF. Defaults to a4.
+    options:
+      - value: a0
+        label:
+          en_US: A0
+      - value: a1
+        label:
+          en_US: A1
+      - value: a2
+        label:
+          en_US: A2
+      - value: a3
+        label:
+          en_US: A3
+      - value: a4
+        label:
+          en_US: A4
+      - value: a5
+        label:
+          en_US: A5
+      - value: a6
+        label:
+          en_US: A6
+      - value: ledger
+        label:
+          en_US: Ledger
+      - value: tabloid
+        label:
+          en_US: Tabloid
+      - value: legal
+        label:
+          en_US: Legal
+      - value: letter
+        label:
+          en_US: Letter
+  - name: orientation
+    type: select
+    required: false
+    form: llm
+    default: portrait
+    label:
+      en_US: Orientation
+    human_description:
+      en_US: Portrait or landscape pages.
+    llm_description: Page orientation, portrait or landscape. Defaults to portrait.
+    options:
+      - value: portrait
+        label:
+          en_US: Portrait
+      - value: landscape
+        label:
+          en_US: Landscape
+  - name: margin
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Margin
+    human_description:
+      en_US: Page margins, for example 20mm or 20mm 15mm.
+    llm_description: 'Page margins as one to four sizes with a unit of mm, cm, in or px, in CSS order. Examples: 20mm for all sides, 20mm 15mm for top and bottom then left and right.'
+  - name: header
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Header
+    human_description:
+      en_US: HTML shown at the top of every page.
+    llm_description: HTML for the header of every page. The classes pageNumber and totalPages are filled in, for example <span class="pageNumber"></span>. Set a top margin so the header has room.
+  - name: footer
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Footer
+    human_description:
+      en_US: HTML shown at the bottom of every page.
+    llm_description: HTML for the footer of every page. The classes pageNumber and totalPages are filled in. Set a bottom margin so the footer has room.
+  - name: enable_form_fields
+    type: boolean
+    required: false
+    form: llm
+    default: false
+    label:
+      en_US: Enable form fields
+    human_description:
+      en_US: Turn HTML form inputs and signature fields into fillable PDF fields.
+    llm_description: Set to true to turn HTML inputs, checkboxes, selects and pdfgate-signature-field elements into fillable PDF form fields. Required for a document that will be signed.
+  - name: print_background
+    type: boolean
+    required: false
+    form: form
+    default: true
+    label:
+      en_US: Print background
+    human_description:
+      en_US: Include background colors and images.
+  - name: wait_for_images
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Wait for all images to load
+    human_description:
+      en_US: Scroll the page and wait for lazy loaded images before the PDF is made.
+  - name: file_name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: File name
+    human_description:
+      en_US: Name of the PDF file, for example invoice.pdf.
+    llm_description: Name for the returned PDF file, for example invoice.pdf. Defaults to document.pdf.
+  - name: output
+    type: select
+    required: false
+    form: llm
+    default: file
+    label:
+      en_US: Output
+    human_description:
+      en_US: Return the PDF as a file, or keep it in PDFGate and return its document ID with a download link.
+    llm_description: file returns the PDF as a file. document keeps the PDF in PDFGate and returns its document ID and a download link that is valid for one hour. Use document when another PDFGate tool or an envelope will use the result. It needs file storage turned on in the PDFGate dashboard.
+    options:
+      - value: file
+        label:
+          en_US: PDF file
+      - value: document
+        label:
+          en_US: Stored document
+output_schema:
+  type: object
+  properties:
+    document_id:
+      type: string
+      description: ID of the stored PDFGate document. Empty when the output is a PDF file.
+    document_status:
+      type: string
+      description: Status of the stored document, for example completed. Empty when the output is a PDF file.
+    file_url:
+      type: string
+      description: Download link for the stored document, valid for one hour. Empty when the output is a PDF file.
+extra:
+  python:
+    source: tools/generate_pdf.py

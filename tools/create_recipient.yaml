@@ -1,0 +1,37 @@
+identity:
+  name: create_recipient
+  author: pdfgate
+  label:
+    en_US: Create recipient
+description:
+  human:
+    en_US: Stores a person in PDFGate so they can be reused across envelopes.
+  llm: Stores a recipient in PDFGate and returns its recipient ID, which create_envelope accepts as recipientId in the recipients list. Every call creates a new recipient, even for an email that is already stored.
+parameters:
+  - name: email
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Email
+    human_description:
+      en_US: Email address of the recipient.
+    llm_description: Email address of the recipient. It cannot be changed later.
+  - name: name
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Name
+    human_description:
+      en_US: Full name of the recipient.
+    llm_description: Full name of the recipient.
+output_schema:
+  type: object
+  properties:
+    recipient_id:
+      type: string
+      description: ID of the stored recipient.
+extra:
+  python:
+    source: tools/create_recipient.py

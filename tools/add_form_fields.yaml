@@ -1,0 +1,77 @@
+identity:
+  name: add_form_fields
+  author: pdfgate
+  label:
+    en_US: Add PDF form fields
+description:
+  human:
+    en_US: Adds fillable fields and signature fields to an existing PDF.
+  llm: 'Adds form fields to an existing PDF in two ways that can be combined. First, placeholder tags written in the text of the PDF, such as {signature;r:client} or {text;n:full_name}, become fields at the place of the tag. Second, the fields parameter places fields at exact positions. Use this to prepare an uploaded PDF for signing: add a signature field, set output to document and pass the document ID to create_envelope.'
+parameters:
+  - name: file
+    type: file
+    required: false
+    form: llm
+    label:
+      en_US: PDF file
+    human_description:
+      en_US: The PDF to work on. Give a file or a document ID.
+    llm_description: The PDF file to process. Provide either file or document_id, never both.
+  - name: document_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of a PDF stored in PDFGate. Give a file or a document ID.
+    llm_description: ID of a PDF stored in PDFGate, as returned by a PDFGate tool whose output was set to document. Provide either file or document_id, never both.
+  - name: fields
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Fields
+    human_description:
+      en_US: A JSON array of fields to place at exact positions.
+    llm_description: 'JSON array of fields to place at exact positions. Each item needs name, type, page (from 1), x, y, width and height in PDF points, where x and y are measured from the bottom left corner of the page. type is one of signature, text, number, textarea, date, time, datetime, checkbox, radio, select. Optional keys: role (matches a recipient role in create_envelope), value, options, optional, description. Example: [{"name":"client_signature","type":"signature","page":1,"x":72,"y":96,"width":200,"height":60,"role":"client"}]'
+  - name: field_overrides
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Field overrides
+    human_description:
+      en_US: 'A JSON object that changes fields made from tags, keyed by field name. Example: {"country": {"options": ["Greece", "Cyprus"]}}'
+  - name: output
+    type: select
+    required: false
+    form: llm
+    default: file
+    label:
+      en_US: Output
+    human_description:
+      en_US: Return the PDF as a file, or keep it in PDFGate and return its document ID with a download link.
+    llm_description: file returns the PDF as a file. document keeps the PDF in PDFGate and returns its document ID and a download link that is valid for one hour. Use document when another PDFGate tool or an envelope will use the result. It needs file storage turned on in the PDFGate dashboard.
+    options:
+      - value: file
+        label:
+          en_US: PDF file
+      - value: document
+        label:
+          en_US: Stored document
+output_schema:
+  type: object
+  properties:
+    document_id:
+      type: string
+      description: ID of the stored PDFGate document. Empty when the output is a PDF file.
+    document_status:
+      type: string
+      description: Status of the stored document, for example completed. Empty when the output is a PDF file.
+    file_url:
+      type: string
+      description: Download link for the stored document, valid for one hour. Empty when the output is a PDF file.
+extra:
+  python:
+    source: tools/add_form_fields.py

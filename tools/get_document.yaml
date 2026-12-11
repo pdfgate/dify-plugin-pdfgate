@@ -1,0 +1,43 @@
+identity:
+  name: get_document
+  author: pdfgate
+  label:
+    en_US: Get document
+description:
+  human:
+    en_US: Returns a PDF stored in PDFGate with its details and a download link.
+  llm: Returns the details of a document stored in PDFGate (status, type, size, a download link that is valid for one hour) and the PDF itself as a file. Works for generated, processed and signed documents.
+parameters:
+  - name: document_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of the document stored in PDFGate.
+    llm_description: ID of the document stored in PDFGate.
+  - name: include_file
+    type: boolean
+    required: false
+    form: form
+    default: true
+    label:
+      en_US: Return the PDF as a file
+    human_description:
+      en_US: Also download the PDF and return it as a file.
+output_schema:
+  type: object
+  properties:
+    document_id:
+      type: string
+      description: ID of the stored PDFGate document.
+    document_status:
+      type: string
+      description: Status of the stored document, for example completed or expired.
+    file_url:
+      type: string
+      description: Download link for the stored document, valid for one hour.
+extra:
+  python:
+    source: tools/get_document.py

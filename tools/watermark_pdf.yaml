@@ -1,0 +1,215 @@
+identity:
+  name: watermark_pdf
+  author: pdfgate
+  label:
+    en_US: Watermark PDF
+description:
+  human:
+    en_US: Adds a text or image watermark to every page of a PDF.
+  llm: Adds a text watermark or an image watermark (PNG or JPEG) to every page of a PDF. Takes a PDF file or a stored document ID and returns the watermarked PDF. Without positions the watermark is placed at the center of the page.
+parameters:
+  - name: file
+    type: file
+    required: false
+    form: llm
+    label:
+      en_US: PDF file
+    human_description:
+      en_US: The PDF to work on. Give a file or a document ID.
+    llm_description: The PDF file to process. Provide either file or document_id, never both.
+  - name: document_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of a PDF stored in PDFGate. Give a file or a document ID.
+    llm_description: ID of a PDF stored in PDFGate, as returned by a PDFGate tool whose output was set to document. Provide either file or document_id, never both.
+  - name: watermark_type
+    type: select
+    required: false
+    form: llm
+    default: text
+    label:
+      en_US: Watermark type
+    human_description:
+      en_US: Text or image.
+    llm_description: text for a text watermark, image for an image watermark. Defaults to text.
+    options:
+      - value: text
+        label:
+          en_US: Text
+      - value: image
+        label:
+          en_US: Image
+  - name: text
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Text
+    human_description:
+      en_US: The watermark text, for example CONFIDENTIAL.
+    llm_description: The watermark text. Required when watermark_type is text.
+  - name: image
+    type: file
+    required: false
+    form: llm
+    label:
+      en_US: Image
+    human_description:
+      en_US: A PNG or JPEG image to use as the watermark.
+    llm_description: The PNG or JPEG image for the watermark. Required when watermark_type is image.
+  - name: opacity
+    type: number
+    required: false
+    form: llm
+    min: 0
+    max: 1
+    label:
+      en_US: Opacity
+    human_description:
+      en_US: From 0 (invisible) to 1 (solid).
+    llm_description: Opacity of the watermark from 0 to 1, for example 0.3.
+  - name: rotate
+    type: number
+    required: false
+    form: llm
+    min: 0
+    max: 360
+    label:
+      en_US: Rotation
+    human_description:
+      en_US: Rotation in degrees, from 0 to 360.
+    llm_description: Rotation of the watermark in degrees from 0 to 360, for example 45.
+  - name: font
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: Font
+    human_description:
+      en_US: Font of a text watermark.
+    options:
+      - value: helvetica
+        label:
+          en_US: Helvetica
+      - value: helvetica-bold
+        label:
+          en_US: Helvetica Bold
+      - value: helvetica-oblique
+        label:
+          en_US: Helvetica Oblique
+      - value: helvetica-boldoblique
+        label:
+          en_US: Helvetica Bold Oblique
+      - value: times-roman
+        label:
+          en_US: Times Roman
+      - value: times-bold
+        label:
+          en_US: Times Bold
+      - value: times-italic
+        label:
+          en_US: Times Italic
+      - value: times-bolditalic
+        label:
+          en_US: Times Bold Italic
+      - value: courier
+        label:
+          en_US: Courier
+      - value: courier-bold
+        label:
+          en_US: Courier Bold
+      - value: courier-oblique
+        label:
+          en_US: Courier Oblique
+      - value: courier-boldoblique
+        label:
+          en_US: Courier Bold Oblique
+  - name: font_size
+    type: number
+    required: false
+    form: form
+    min: 1
+    label:
+      en_US: Font size
+    human_description:
+      en_US: Font size of a text watermark, in points.
+  - name: font_color
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Font color
+    human_description:
+      en_US: 'Color of a text watermark, for example #FF0000 or rgb(255,0,0).'
+  - name: x_position
+    type: number
+    required: false
+    form: form
+    min: 0
+    label:
+      en_US: X position
+    human_description:
+      en_US: Distance from the left edge of the page, in points.
+  - name: y_position
+    type: number
+    required: false
+    form: form
+    min: 0
+    label:
+      en_US: Y position
+    human_description:
+      en_US: Distance from the bottom edge of the page, in points.
+  - name: image_width
+    type: number
+    required: false
+    form: form
+    min: 0
+    label:
+      en_US: Image width
+    human_description:
+      en_US: Width of an image watermark, in points.
+  - name: image_height
+    type: number
+    required: false
+    form: form
+    min: 0
+    label:
+      en_US: Image height
+    human_description:
+      en_US: Height of an image watermark, in points.
+  - name: output
+    type: select
+    required: false
+    form: llm
+    default: file
+    label:
+      en_US: Output
+    human_description:
+      en_US: Return the PDF as a file, or keep it in PDFGate and return its document ID with a download link.
+    llm_description: file returns the PDF as a file. document keeps the PDF in PDFGate and returns its document ID and a download link that is valid for one hour. Use document when another PDFGate tool or an envelope will use the result. It needs file storage turned on in the PDFGate dashboard.
+    options:
+      - value: file
+        label:
+          en_US: PDF file
+      - value: document
+        label:
+          en_US: Stored document
+output_schema:
+  type: object
+  properties:
+    document_id:
+      type: string
+      description: ID of the stored PDFGate document. Empty when the output is a PDF file.
+    document_status:
+      type: string
+      description: Status of the stored document, for example completed. Empty when the output is a PDF file.
+    file_url:
+      type: string
+      description: Download link for the stored document, valid for one hour. Empty when the output is a PDF file.
+extra:
+  python:
+    source: tools/watermark_pdf.py

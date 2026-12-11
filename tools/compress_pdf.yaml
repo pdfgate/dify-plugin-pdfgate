@@ -1,0 +1,69 @@
+identity:
+  name: compress_pdf
+  author: pdfgate
+  label:
+    en_US: Compress PDF
+description:
+  human:
+    en_US: Makes a PDF smaller without changing how it looks.
+  llm: Compresses a PDF to reduce its file size without changing its visible content. Takes a PDF file or a stored document ID and returns the compressed PDF.
+parameters:
+  - name: file
+    type: file
+    required: false
+    form: llm
+    label:
+      en_US: PDF file
+    human_description:
+      en_US: The PDF to work on. Give a file or a document ID.
+    llm_description: The PDF file to process. Provide either file or document_id, never both.
+  - name: document_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of a PDF stored in PDFGate. Give a file or a document ID.
+    llm_description: ID of a PDF stored in PDFGate, as returned by a PDFGate tool whose output was set to document. Provide either file or document_id, never both.
+  - name: linearize
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Optimize for web viewing
+    human_description:
+      en_US: Order the file so the first page shows before the whole PDF has downloaded.
+  - name: output
+    type: select
+    required: false
+    form: llm
+    default: file
+    label:
+      en_US: Output
+    human_description:
+      en_US: Return the PDF as a file, or keep it in PDFGate and return its document ID with a download link.
+    llm_description: file returns the PDF as a file. document keeps the PDF in PDFGate and returns its document ID and a download link that is valid for one hour. Use document when another PDFGate tool or an envelope will use the result. It needs file storage turned on in the PDFGate dashboard.
+    options:
+      - value: file
+        label:
+          en_US: PDF file
+      - value: document
+        label:
+          en_US: Stored document
+output_schema:
+  type: object
+  properties:
+    document_id:
+      type: string
+      description: ID of the stored PDFGate document. Empty when the output is a PDF file.
+    document_status:
+      type: string
+      description: Status of the stored document, for example completed. Empty when the output is a PDF file.
+    file_url:
+      type: string
+      description: Download link for the stored document, valid for one hour. Empty when the output is a PDF file.
+extra:
+  python:
+    source: tools/compress_pdf.py

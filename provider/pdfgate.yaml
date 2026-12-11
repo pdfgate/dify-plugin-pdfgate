@@ -1,0 +1,39 @@
+identity:
+  author: pdfgate
+  name: pdfgate
+  label:
+    en_US: PDFGate
+  description:
+    en_US: Generate PDFs from HTML or web pages, compress, watermark and protect them, work with PDF form fields, and send documents for electronic signature.
+  icon: icon.svg
+  tags:
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: PDFGate API key
+    placeholder:
+      en_US: Paste a sandbox key (test_...) or a production key (live_...)
+    help:
+      en_US: Get an API key in the PDFGate dashboard
+    url: https://dashboard.pdfgate.com
+tools:
+  - tools/generate_pdf.yaml
+  - tools/compress_pdf.yaml
+  - tools/watermark_pdf.yaml
+  - tools/protect_pdf.yaml
+  - tools/flatten_pdf.yaml
+  - tools/extract_form_data.yaml
+  - tools/add_form_fields.yaml
+  - tools/get_document.yaml
+  - tools/create_envelope.yaml
+  - tools/send_envelope.yaml
+  - tools/get_envelope.yaml
+  - tools/void_envelope.yaml
+  - tools/download_signed_documents.yaml
+  - tools/create_recipient.yaml
+extra:
+  python:
+    source: provider/pdfgate.py

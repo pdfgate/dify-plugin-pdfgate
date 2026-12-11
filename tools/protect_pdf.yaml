@@ -1,0 +1,130 @@
+identity:
+  name: protect_pdf
+  author: pdfgate
+  label:
+    en_US: Protect PDF
+description:
+  human:
+    en_US: Encrypts a PDF with a password and can block printing, copying and editing.
+  llm: Encrypts a PDF with AES. A user password is needed to open the file. An owner password controls the restrictions on printing, copying and editing. Give at least one password or one restriction. Takes a PDF file or a stored document ID and returns the protected PDF.
+parameters:
+  - name: file
+    type: file
+    required: false
+    form: llm
+    label:
+      en_US: PDF file
+    human_description:
+      en_US: The PDF to work on. Give a file or a document ID.
+    llm_description: The PDF file to process. Provide either file or document_id, never both.
+  - name: document_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of a PDF stored in PDFGate. Give a file or a document ID.
+    llm_description: ID of a PDF stored in PDFGate, as returned by a PDFGate tool whose output was set to document. Provide either file or document_id, never both.
+  - name: user_password
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: User password
+    human_description:
+      en_US: Password needed to open the PDF.
+    llm_description: Password a reader must type to open the PDF.
+  - name: owner_password
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Owner password
+    human_description:
+      en_US: Password that allows changing the restrictions.
+    llm_description: Password that gives full access and allows changing the restrictions.
+  - name: disable_print
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Disable printing
+    human_description:
+      en_US: Readers cannot print the PDF.
+  - name: disable_copy
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Disable copying
+    human_description:
+      en_US: Readers cannot copy text or images.
+  - name: disable_editing
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Disable editing
+    human_description:
+      en_US: Readers cannot change the PDF.
+  - name: algorithm
+    type: select
+    required: false
+    form: form
+    default: AES256
+    label:
+      en_US: Algorithm
+    human_description:
+      en_US: Encryption strength.
+    options:
+      - value: AES256
+        label:
+          en_US: AES 256 bit
+      - value: AES128
+        label:
+          en_US: AES 128 bit
+  - name: encrypt_metadata
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Encrypt metadata
+    human_description:
+      en_US: Also encrypt the title, author and other metadata.
+  - name: output
+    type: select
+    required: false
+    form: llm
+    default: file
+    label:
+      en_US: Output
+    human_description:
+      en_US: Return the PDF as a file, or keep it in PDFGate and return its document ID with a download link.
+    llm_description: file returns the PDF as a file. document keeps the PDF in PDFGate and returns its document ID and a download link that is valid for one hour. Use document when another PDFGate tool or an envelope will use the result. It needs file storage turned on in the PDFGate dashboard.
+    options:
+      - value: file
+        label:
+          en_US: PDF file
+      - value: document
+        label:
+          en_US: Stored document
+output_schema:
+  type: object
+  properties:
+    document_id:
+      type: string
+      description: ID of the stored PDFGate document. Empty when the output is a PDF file.
+    document_status:
+      type: string
+      description: Status of the stored document, for example completed. Empty when the output is a PDF file.
+    file_url:
+      type: string
+      description: Download link for the stored document, valid for one hour. Empty when the output is a PDF file.
+extra:
+  python:
+    source: tools/protect_pdf.py

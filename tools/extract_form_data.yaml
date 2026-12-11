@@ -1,0 +1,37 @@
+identity:
+  name: extract_form_data
+  author: pdfgate
+  label:
+    en_US: Extract PDF form data
+description:
+  human:
+    en_US: Reads the values typed into the fields of a PDF form.
+  llm: Reads the form fields of a PDF and returns their names and current values as JSON. Takes a PDF file or a stored document ID.
+parameters:
+  - name: file
+    type: file
+    required: false
+    form: llm
+    label:
+      en_US: PDF file
+    human_description:
+      en_US: The PDF to work on. Give a file or a document ID.
+    llm_description: The PDF file to process. Provide either file or document_id, never both.
+  - name: document_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Document ID
+    human_description:
+      en_US: ID of a PDF stored in PDFGate. Give a file or a document ID.
+    llm_description: ID of a PDF stored in PDFGate, as returned by a PDFGate tool whose output was set to document. Provide either file or document_id, never both.
+output_schema:
+  type: object
+  properties:
+    form_data:
+      type: object
+      description: The form values, with field names as keys.
+extra:
+  python:
+    source: tools/extract_form_data.py

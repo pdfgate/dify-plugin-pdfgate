@@ -1,0 +1,20 @@
+# Development files are left out of the package.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+dist/
+*.difypkg
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+.DS_Store
+tests/
+scripts/
+requirements-dev.txt
+pytest.ini
